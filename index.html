@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering GPA Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+        }
+        h1, h2, h3, .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-black min-h-screen relative overflow-x-hidden selection:bg-white selection:text-black">
+
+    <!-- Floating Background Objects -->
+    <div class="floating-bg">
+        <div class="float-item shape-circle"></div>
+        <div class="float-item shape-square"></div>
+        <div class="float-item shape-circle bg-white/5"></div>
+        <div class="float-item shape-square border-double"></div>
+        <div class="float-item shape-circle"></div>
+        <div class="float-item shape-square rotate-45"></div>
+        <div class="float-item shape-circle"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 container mx-auto px-4 py-8 max-w-2xl flex flex-col h-screen">
+        
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tighter mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-400 to-gray-600">
+                GPA SUITE
+            </h1>
+            <p class="text-gray-500 text-sm tracking-widest uppercase">Engineering Grade Calculator</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex justify-center mb-8">
+            <div class="glass-panel p-1 rounded-full flex space-x-1 w-full max-w-md">
+                <button class="tab-btn flex-1 py-2 px-4 rounded-full text-xs md:text-sm font-bold transition-all duration-300 transform hover:scale-105">
+                    SGPA
+                </button>
+                <button class="tab-btn flex-1 py-2 px-4 rounded-full text-xs md:text-sm font-bold transition-all duration-300 transform hover:scale-105">
+                    CGPA
+                </button>
+                <button class="tab-btn flex-1 py-2 px-4 rounded-full text-xs md:text-sm font-bold transition-all duration-300 transform hover:scale-105">
+                    GOAL
+                </button>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto pb-12 scrollbar-hide">
+            
+            <!-- Feature 1: SGPA Calculator -->
+            <section id="sgpa-calc" class="tab-content glass-panel p-6 rounded-2xl animate-fade-in-up">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="w-2 h-8 bg-white block"></span> 
+                    SGPA Calculator
+                </h2>
+                <div class="mb-4 text-xs text-gray-400 font-mono">
+                    Calculate your Semester Grade Point Average.
+                </div>
+                
+                <div id="sgpa-list" class="space-y-3 mb-6">
+                    <!-- Dynamic Rows Here -->
+                </div>
+
+                <div class="flex gap-3 mb-6">
+                    <button id="add-subject-btn" class="flex-1 py-2 border border-gray-700 hover:border-white rounded-lg text-sm text-gray-400 hover:text-white transition-all">
+                        + Add Subject
+                    </button>
+                </div>
+
+                <button id="calc-sgpa-btn" class="w-full py-4 bg-white text-black font-bold text-lg rounded-xl hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    CALCULATE SGPA
+                </button>
+
+                <div id="sgpa-result" class="hidden mt-6 text-center p-6 border border-white/20 rounded-xl bg-gradient-to-b from-transparent to-white/5">
+                    <span class="text-gray-400 text-sm uppercase tracking-widest block mb-2">Your SGPA</span>
+                    <span id="sgpa-value" class="text-6xl font-black text-white tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]">0.00</span>
+                </div>
+            </section>
+
+            <!-- Feature 2: CGPA Calculator -->
+            <section id="cgpa-calc" class="tab-content hidden glass-panel p-6 rounded-2xl animate-fade-in-up">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="w-2 h-8 bg-white block"></span> 
+                    CGPA Calculator
+                </h2>
+                <div class="mb-4 text-xs text-gray-400 font-mono">
+                    Calculate your Cumulative Grade Point Average across semesters.
+                </div>
+
+                <div id="cgpa-list" class="space-y-3 mb-6">
+                    <!-- Dynamic Rows Here -->
+                </div>
+
+                <div class="flex gap-3 mb-6">
+                    <button id="add-sem-btn" class="flex-1 py-2 border border-gray-700 hover:border-white rounded-lg text-sm text-gray-400 hover:text-white transition-all">
+                        + Add Semester
+                    </button>
+                </div>
+
+                <button id="calc-cgpa-btn" class="w-full py-4 bg-white text-black font-bold text-lg rounded-xl hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    CALCULATE CGPA
+                </button>
+
+                <div id="cgpa-result" class="hidden mt-6 text-center p-6 border border-white/20 rounded-xl bg-gradient-to-b from-transparent to-white/5">
+                    <span class="text-gray-400 text-sm uppercase tracking-widest block mb-2">Your CGPA</span>
+                    <span id="cgpa-value" class="text-6xl font-black text-white tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]">0.00</span>
+                </div>
+            </section>
+
+            <!-- Feature 3: Goal Predictor -->
+            <section id="goal-calc" class="tab-content hidden glass-panel p-6 rounded-2xl animate-fade-in-up">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="w-2 h-8 bg-white block"></span> 
+                    Goal Predictor
+                </h2>
+                <div class="mb-6 text-xs text-gray-400 font-mono leading-relaxed">
+                    Plan your future. Calculate exactly what you need to score in remaining semesters to hit your dream CGPA.
+                </div>
+
+                <div class="space-y-4 mb-8">
+                    <div class="space-y-1">
+                        <label class="text-xs uppercase text-gray-500 font-bold ml-1">Current CGPA</label>
+                        <input id="goal-current-cgpa" type="number" step="0.01" max="10" placeholder="e.g. 7.5" class="glass-input w-full p-3 rounded-lg text-lg font-mono">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs uppercase text-gray-500 font-bold ml-1">Completed Credits</label>
+                            <input id="goal-completed-credits" type="number" placeholder="e.g. 44" class="glass-input w-full p-3 rounded-lg text-lg font-mono">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs uppercase text-gray-500 font-bold ml-1">Total Credits</label>
+                            <input id="goal-total-credits" type="number" placeholder="e.g. 160" class="glass-input w-full p-3 rounded-lg text-lg font-mono">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs uppercase text-gray-500 font-bold ml-1 text-blue-300">Target CGPA</label>
+                        <input id="goal-target-cgpa" type="number" step="0.01" max="10" placeholder="e.g. 9.0" class="glass-input w-full p-3 rounded-lg text-lg font-mono border-blue-900 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <button id="predict-btn" class="w-full py-4 bg-white text-black font-bold text-lg rounded-xl hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    PREDICT REQUIRED SCORE
+                </button>
+
+                <div id="goal-result-box" class="hidden">
+                    <!-- Result Content Injected via JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

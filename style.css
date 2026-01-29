@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Futuristic Theme & Animations */
+
+/* Background Animation Layer */
+.floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    background-color: #000000;
+}
+
+.float-item {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(2px);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+}
+
+/* Shapes */
+.shape-square {
+    border-radius: 10%;
+}
+
+.shape-circle {
+    border-radius: 50%;
+}
+
+.shape-triangle {
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 100px solid rgba(255, 255, 255, 0.05);
+    background: transparent;
+    border-radius: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Staggered Animations */
+.float-item:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-duration: 25s; animation-delay: 0s; }
+.float-item:nth-child(2) { left: 20%; width: 120px; height: 120px; animation-duration: 20s; animation-delay: 2s; }
+.float-item:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-duration: 30s; animation-delay: 5s; }
+.float-item:nth-child(4) { left: 50%; width: 100px; height: 100px; animation-duration: 22s; animation-delay: 1s; }
+.float-item:nth-child(5) { left: 65%; width: 70px; height: 70px; animation-duration: 28s; animation-delay: 8s; }
+.float-item:nth-child(6) { left: 80%; width: 150px; height: 150px; animation-duration: 24s; animation-delay: 4s; }
+.float-item:nth-child(7) { left: 90%; width: 60px; height: 60px; animation-duration: 32s; animation-delay: 10s; }
+
+/* Glassmorphism Card */
+.glass-panel {
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glass-input {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.glass-input:focus {
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+
+/* Tab Active State */
+.tab-active {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.tab-inactive {
+    background: transparent;
+    color: #aaaaaa;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-inactive:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #000;
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
